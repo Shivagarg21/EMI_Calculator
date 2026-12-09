@@ -1,0 +1,11 @@
+{
+  "name": "emi-lab",
+  "version": "1.0.0",
+  "description": "Loan EMI calculator built as a React-powered <emi-calculator> web component. No build step.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test test/emi.test.mjs test/analytics.test.mjs"
+  },
+  "license": "MIT"
+}

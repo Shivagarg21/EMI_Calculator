@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMI Lab</title>
+  <meta name="description" content="Loan EMI calculator with prepayment, amortization schedule and scenario comparison.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="src/styles.css">
+  <!-- React comes from a CDN through an import map, so there is no build step. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://cdn.jsdelivr.net/npm/react@18.3.1/+esm",
+      "react-dom/client": "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/client/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="page">
+    <emi-calculator amount="2500000" rate="8.5" tenure="20" unit="years" currency="INR">
+      <p class="loading">Loading the calculator…</p>
+    </emi-calculator>
+    <noscript><p class="loading">This calculator needs JavaScript.</p></noscript>
+  </main>
+  <script>
+    // If the CDN is blocked the module never runs, so say so instead of leaving a blank page.
+    window.addEventListener('error', function (e) {
+      var el = document.querySelector('emi-calculator .loading');
+      if (el) el.textContent = 'The calculator could not load React from the CDN. Check your connection and reload.';
+    });
+  </script>
+  <script type="module" src="src/emi-calculator-element.js"></script>
+</body>
+</html>
